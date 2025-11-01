@@ -24,27 +24,41 @@ public class Customer
 
 	public String statement()
 	{
-		double totalAmount = 0;
-		int frequentRenterPoints = 0;
 
 		// header
 		String result = "Rental Record for " + getName() + "\n";
 		
 		for (Rental each: _rentals)
 		{
-
-            frequentRenterPoints += each.getFrequentRentalPoints();
-
             // show figures for this rental
 			result += "\t" + each.getMovie().getTitle() + "\t" + each.getAmount() + "\n";
-			totalAmount += each.getAmount();
 		}
 
 		// add footer lines
-		result += "Amount owed is " + totalAmount + "\n";
-		result += "You earned " + frequentRenterPoints + " frequent renter points";
+		result += "Amount owed is " + getTotalAmount() + "\n";
+		result += "You earned " + getTotalFrequentRenterPoints() + " frequent renter points";
 		return result;
 	}
+
+
+    public double getTotalAmount() {
+        double totalAmount = 0;
+        for (Rental each : _rentals) {
+            totalAmount += each.getAmount();
+        }
+        return totalAmount;
+    }
+
+
+    public int getTotalFrequentRenterPoints() {
+        int frequentRenterPoints = 0;
+        for (Rental each : _rentals) {
+            frequentRenterPoints += each.getFrequentRentalPoints();
+        }
+        return frequentRenterPoints;
+    }
+
+
 
 
 }
