@@ -58,7 +58,21 @@ public class Customer
         return frequentRenterPoints;
     }
 
+    public String htmlStatement() {
+        // HTML Header
+        String result = "<H1>Rental Record for <EM>" + getName() + "</EM></H1><P>\n";
 
+        // Body (loop)
+        for (Rental each : _rentals) {
+            // Show figures for this rental
+            result += each.getMovie().getTitle() + ": " + each.getAmount() + "<BR>\n";
+        }
+
+        // HTML Footer
+        result += "<P>Amount owed is <EM>" + getTotalAmount() + "</EM><P>\n";
+        result += "You earned <EM>" + getTotalFrequentRenterPoints() + "</EM> frequent renter points<P>";
+        return result;
+    }
 
 
 }
