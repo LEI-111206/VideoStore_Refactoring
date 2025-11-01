@@ -31,7 +31,7 @@ public class Customer
 		for (Rental each: _rentals)
 		{
             // show figures for this rental
-			result += "\t" + each.getMovie().getTitle() + "\t" + each.getAmount() + "\n";
+			result += "\t" + each.getMovie().getTitle() + "\t" + each.getMovie().getRentalAmount(each.getDaysRented()) + "\n";
 		}
 
 		// add footer lines
@@ -44,7 +44,7 @@ public class Customer
     public double getTotalAmount() {
         double totalAmount = 0;
         for (Rental each : _rentals) {
-            totalAmount += each.getAmount();
+            totalAmount += each.getMovie().getRentalAmount(each.getDaysRented());
         }
         return totalAmount;
     }
@@ -53,7 +53,7 @@ public class Customer
     public int getTotalFrequentRenterPoints() {
         int frequentRenterPoints = 0;
         for (Rental each : _rentals) {
-            frequentRenterPoints += each.getFrequentRentalPoints();
+            frequentRenterPoints += each.getMovie().getFrequentRentalPoints(each.getDaysRented());
         }
         return frequentRenterPoints;
     }
@@ -65,7 +65,7 @@ public class Customer
         // Body (loop)
         for (Rental each : _rentals) {
             // Show figures for this rental
-            result += each.getMovie().getTitle() + ": " + each.getAmount() + "<BR>\n";
+            result += each.getMovie().getTitle() + ": " + each.getMovie().getRentalAmount(each.getDaysRented()) + "<BR>\n";
         }
 
         // HTML Footer
