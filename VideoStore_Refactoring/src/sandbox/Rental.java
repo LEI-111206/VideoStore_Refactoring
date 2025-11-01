@@ -43,4 +43,14 @@ public class Rental
 	{
 		return _movie;
 	}
+
+    public int getFrequentRentalPoints() {
+
+        // add bonus for a two day new release rental
+        if ((getMovie().getPriceCode() == Movie.Code.NEW_RELEASE) && getDaysRented() > 1) {
+            return 2;
+        } else {
+            return 1;
+        }
+    }
 }
